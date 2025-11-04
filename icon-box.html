@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SF Icon Box Widget - Features Overview</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: #333;
+            background-color: #f9f9fb;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+            animation: float 8s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, -30px); }
+        }
+        header h1 {
+            font-size: 3.2em;
+            margin-bottom: 12px;
+            animation: fadeInDown 1s ease-out;
+            font-weight: 700;
+        }
+        header p {
+            font-size: 1.3em;
+            max-width: 700px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 70px 0;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.6em;
+            margin-bottom: 55px;
+            color: #222;
+            font-weight: 600;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        .feature-card {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        .feature-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .feature-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        .feature-card h3 {
+            font-size: 1.55em;
+            margin-bottom: 16px;
+            color: #667eea;
+            font-weight: 600;
+        }
+        .feature-card ul {
+            list-style: none;
+        }
+        .feature-card li {
+            margin-bottom: 12px;
+            padding-left: 26px;
+            position: relative;
+            font-size: 1.02em;
+            color: #444;
+        }
+        .feature-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #4CAF50;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        /* Pro Features Section */
+        .pro-features {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            position: relative;
+        }
+        .pro-features::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle cx="25" cy="25" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: 60px;
+            opacity: 0.1;
+        }
+        .pro-features .section-title {
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+        .pro-features .feature-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+        }
+        .pro-features .feature-card h3 {
+            color: #fff;
+        }
+        .pro-features .feature-card li::before {
+            color: #ffeb3b;
+        }
+
+        /* Full-Width Screenshots Section */
+        .screenshots-section {
+            background: #111;
+            padding: 0;
+            overflow: hidden;
+        }
+        .screenshot-full {
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            padding: 60px 0;
+            background: #0a0a0a;
+        }
+        .screenshot-wrapper {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+        }
+        .screenshot-item {
+            margin-bottom: 40px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            opacity: 0;
+            transform: scale(0.95);
+            transition: all 0.6s ease;
+        }
+        .screenshot-item.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .screenshot-item img {
+            width: 100%;
+            aspect-ratio: 16/6;
+            object-fit: contain;
+            display: block;
+            border-radius: 16px;
+        }
+        .screenshot-item figcaption {
+            padding: 20px;
+            text-align: center;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            font-size: 1.3em;
+            font-weight: 600;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            border-radius: 0 0 16px 16px;
+            backdrop-filter: blur(8px);
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
+        .screenshot-item:hover figcaption {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.3em; }
+            header p { font-size: 1.1em; }
+            .section-title { font-size: 2em; }
+            .features-grid { grid-template-columns: 1fr; }
+            .feature-card { padding: 24px; }
+            .screenshot-item figcaption {
+                font-size: 1.1em;
+                padding: 15px;
+            }
+        }
+
+        /* Scroll Animation */
+        .animate-on-scroll {
+            transition: all 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1>SF Icon Box Widget</h1>
+            <p>Powerful, Flexible, and Visually Stunning Icon Boxes for Elementor</p>
+        </div>
+    </header>
+
+    <!-- Normal Features -->
+    <section id="normal-features">
+        <div class="container">
+            <h2 class="section-title">Normal Features</h2>
+            <div class="features-grid" id="normal-grid">
+                <!-- Features will be injected via JS for animation -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Pro Features -->
+    <section id="pro-features" class="pro-features">
+        <div class="container">
+            <h2 class="section-title">Pro Features</h2>
+            <div class="features-grid" id="pro-grid">
+                <!-- Pro features injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Full-Width Demos -->
+    <section class="screenshots-section">
+        <div class="screenshot-full">
+            <div class="container">
+                <h2 class="section-title" style="color: white; margin-bottom: 40px;">Live Demos & Screenshots</h2>
+            </div>
+            <div class="screenshot-wrapper" id="screenshots-container">
+                <!-- Screenshots injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Data for Normal Features
+        const normalFeatures = [
+            { title: "1. Multi-Icon Box Repeater with Full Per-Item Control", items: ["Add multiple icon boxes in a single widget using a repeater field.", "Per-item controls: Title (toggle on/off), Description (toggle on/off), Icon (icon, image, or none), Custom List (3 items), Button with full customization, Badge with 9 positioning options + custom offset", "Standard version only supports one box."] },
+            { title: "2. Advanced Flexbox Layout Engine (Division Controls)", items: ["Global Flex Container Controls: Flex Direction (row, column, reverse), Justify Content (for row), Align Items (for column), Gap between items", "Responsive Width and Height per box, Full Padding & Margin control on container, Background (color, gradient, image support)", "Standard version has no layout container or flex controls."] },
+            { title: "3. Custom List Section (Per Icon Box)", items: ["Enable/Disable List, List Layout: Row or Column", "List Style: Bullet (•), Numbered (1., 2., 3.), Custom Icon/SVG (shared across all 3 items)", "3 Editable List Items per box, Full styling: alignment, spacing, icon size, text color, hover effects", "Not available in standard ElementsKit Icon Box."] },
+            { title: "4. Per-Item Button with Variant System", items: ["Show/Hide Button per box, Button Text, URL, Icon (before/after), Class, ID", "4 Button Styles: Default (filled), Flat (filled, variant-based), Outline (bordered, hover fill optional), Stacked (text + underline effect)", "Global Button Sizing (sm, md, lg, xl), Full styling: typography, padding, border, radius, shadow, hover states", "Standard version has no button support."] },
+            { title: "5. Enhanced Icon Styling (Custom Mode)", items: ["Toggle \"Custom Settings\" to override default icon styles", "Icon Style Presets: Flat (filled circle/square), Outline (bordered), Stacked (icon on colored background)", "Controls: Icon font size, Wrapper padding, Border type, width, color, radius (for Outline)", "Standard version uses basic icon with limited styling."] },
+            { title: "6. Badge System (Per Box)", items: ["Show/Hide Badge, Badge Text", "9 Predefined Positions: Top Left, Top Center, Top Right, Center Left, Center Right, Bottom Left, Bottom Center, Bottom Right, Custom Position (via sliders)", "Full styling: padding, radius, color, background, shadow, typography", "Not present in standard ElementsKit."] },
+            { title: "7. Responsive Content Alignment", items: ["Global Text Alignment (left, center, right) – responsive", "Works with both horizontal and vertical icon positions", "Standard version has limited or no alignment control."] },
+            { title: "8. Advanced Hover & Animation Support", items: ["Hover animations for: Entire box, Icon, Button, Background overlay", "Gradient overlay on hover with direction control", "Glow/Blob animation hooks (do_action('sf_iconbox_glow_options'))", "Standard version has basic hover color changes only."] },
+            { title: "9. Background Overlay & Image Overlay", items: ["Image Overlay (full background image behind content)", "Gradient/Color Overlay with hover state", "Hover direction animation (from left, top, right, bottom)", "Not available in standard version."] },
+            { title: "10. Watermark / Background Icon", items: ["Optional large icon/SVG behind content", "Custom color and size", "Unique to SF Icon Box."] }
+        ];
+
+        // Data for Pro Features
+        const proFeatures = [
+            { title: "1. Advanced Button Styling Options", items: ["Multiple Button Styles: Default, Flat, Outline, and Stacked", "Variant Support for Flat, Outline, and Stacked styles (Primary & Secondary)", "Hover Effects: Fill-on-hover for Outline buttons (toggle on/off), Dedicated hover states for Flat and Outline variants"] },
+            { title: "2. Glow Animation Effect", items: ["Animated Glow Background behind the icon box", "Blob Background Type: Classic (solid color), Gradient (multi-color animated glow)", "Customizable Gradient: 4 gradient colors, 8 gradient directions, Smooth animated glow effect"] },
+            { title: "3. Gradient Border for Icon Box", items: ["Toggle Gradient Border On/Off", "3-Color Gradient Border with full direction control", "Falls back to solid border color when gradient is disabled"] },
+            { title: "4. Enhanced Badge System", items: ["Two Badge Styles: Style 1: Animated gradient background, Style 2: Solid color background", "Gradient Badge with: 2 gradient colors, 8 direction options", "Full control over badge appearance based on selected style"] },
+            { title: "5. Icon Box Layout Variations", items: ["Two Visual Styles: Style 1 (Padding): Classic padded card look, Style 2 (No Padding): Full-bleed, modern edge-to-edge design", "Template-based rendering with unique CSS classes"] }
+        ];
+
+        // Demo Screenshots with real-world URLs
+        const screenshots = [
+            { src: "assets/image1.png", caption: "Multi-Icon Layout with List" },
+            { src: "assets/image2.png", caption: "Multi-Icon Layout with Style 2" },
+            { src: "assets/image3.png", caption: "Multi-Icon Layout with Style 1 with Glow Effect" }
+        ];
+
+        // Render Features
+        function renderFeatures(containerId, features) {
+            const container = document.getElementById(containerId);
+            features.forEach((feat, index) => {
+                const card = document.createElement('div');
+                card.className = 'feature-card animate-on-scroll';
+                card.innerHTML = `
+                    <h3>${feat.title}</h3>
+                    <ul>${feat.items.map(item => `<li>${item}</li>`).join('')}</ul>
+                `;
+                card.style.transitionDelay = `${index * 0.1}s`;
+                container.appendChild(card);
+            });
+        }
+
+        // Render Full-Width Screenshots
+        function renderScreenshots() {
+            const container = document.getElementById('screenshots-container');
+            screenshots.forEach((shot, index) => {
+                const item = document.createElement('div');
+                item.className = 'screenshot-item animate-on-scroll';
+                item.innerHTML = `
+                    <img src="${shot.src}" alt="${shot.caption}" loading="lazy">
+                    <figcaption>${shot.caption}</figcaption>
+                `;
+                item.style.transitionDelay = `${index * 0.15}s`;
+                container.appendChild(item);
+            });
+        }
+
+        // Initialize
+        renderFeatures('normal-grid', normalFeatures);
+        renderFeatures('pro-grid', proFeatures);
+        renderScreenshots();
+
+        // Scroll Animation Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
